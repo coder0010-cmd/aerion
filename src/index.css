@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ae-bg: #080D13;
+    --ae-panel: #101923;
+    --ae-panel-2: #162330;
+    --ae-border: rgba(129, 147, 165, 0.2);
+    --ae-border-strong: rgba(0, 213, 255, 0.42);
+    --ae-cyan: #00D5FF;
+    --ae-orange: #FF8733;
+    --ae-text: #E8F0F6;
+    --ae-muted: #8193A5;
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    background-color: var(--ae-bg);
+    color: var(--ae-text);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp opaque-leaning aerospace panels (zero nested backdrop-blur GPU tile glitches on mobile) */
+.ae-panel {
+  background-color: rgba(16, 25, 35, 0.94);
+  border: 1px solid var(--ae-border);
+}
+
+.ae-panel-2 {
+  background-color: rgba(22, 35, 48, 0.92);
+  border: 1px solid rgba(129, 147, 165, 0.22);
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .ae-panel-glass {
+    background-color: rgba(16, 25, 35, 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(129, 147, 165, 0.22);
+  }
+}
+
+@media (max-width: 1023px), (hover: none), (pointer: coarse) {
+  .ae-panel-glass {
+    background-color: rgba(16, 25, 35, 0.96);
+    border: 1px solid rgba(129, 147, 165, 0.24);
+  }
+}
+
+/* Sleek aerospace scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080D13;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #233648;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00D5FF;
+}
+
+/* Custom aerospace range slider */
+input[type='range'].ae-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #1B2C3D;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].ae-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #00D5FF;
+  border: 2px solid #080D13;
+  box-shadow: 0 0 10px rgba(0, 213, 255, 0.55);
+  transition: transform 140ms ease;
+}
+
+input[type='range'].ae-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+}
+
+input[type='range'].ae-slider.ae-slider-orange::-webkit-slider-thumb {
+  background: #FF8733;
+  box-shadow: 0 0 10px rgba(255, 135, 51, 0.55);
+}
+
+input[type='range'].ae-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #00D5FF;
+  border: 2px solid #080D13;
+  cursor: pointer;
+}
+
+input[type='range'].ae-slider.ae-slider-orange::-moz-range-thumb {
+  background: #FF8733;
+}
+
+/* Subtle HUD backdrops that let the 3D engine dominate cleanly */
+.ae-bg-hangar {
+  background: radial-gradient(ellipse 72% 68% at 50% 48%, #1C2D40 0%, #0E1722 46%, #080D13 100%);
+}
+
+.ae-bg-studio {
+  background: radial-gradient(ellipse 76% 72% at 50% 46%, #E5EDF4 0%, #CBD6E1 52%, #A6B6C6 100%);
+}
+
+.ae-bg-blueprint {
+  background-color: #071929;
+  background-image:
+    radial-gradient(ellipse 74% 68% at 50% 50%, rgba(0, 213, 255, 0.14) 0%, transparent 70%),
+    linear-gradient(rgba(0, 213, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 213, 255, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+.ae-grid-subtle {
+  background-image:
+    linear-gradient(rgba(0, 213, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 213, 255, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}

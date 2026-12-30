@@ -1,0 +1,88 @@
+import type { ValidationItem } from '../types/engine';
+
+export const VALIDATION_ITEMS: ValidationItem[] = [
+  {
+    id: 'val-1',
+    system: 'Overall Architecture',
+    item: 'High-bypass, two-spool axial turbofan configuration',
+    classification: 'fact',
+    notes: 'Coherent modern airliner engine architecture (GEnx / Trent-inspired) separating cold bypass thrust (~80–85%) from hot core cycle.',
+  },
+  {
+    id: 'val-2',
+    system: 'Shafts (N1 / N2)',
+    item: 'Concentric inner LP shaft (Fan+LPC↔LPT) & outer hollow HP shaft (HPC↔HPT)',
+    classification: 'fact',
+    notes: 'Accurately modeled mechanically: N1 and N2 rotate independently with N2 spinning faster than N1.',
+  },
+  {
+    id: 'val-3',
+    system: 'Bypass vs Core Flow',
+    item: 'Physical separation at the splitter fairing (Station 13/21)',
+    classification: 'fact',
+    notes: 'Cold bypass air travels around the core inside the outer duct and never enters the combustor.',
+  },
+  {
+    id: 'val-4',
+    system: 'Stage Counts',
+    item: '22 fan blades, 3 LPC stages, 6 HPC stages, 1 HPT stage, 4 LPT stages',
+    classification: 'simplified',
+    notes: 'Representative educational counts for visual clarity; real engines in this class typically use 8–11 HPC stages and 5–7 LPT stages.',
+  },
+  {
+    id: 'val-5',
+    system: 'Blade Geometry',
+    item: 'Twisted, swept airfoil profiles instanced across all stages',
+    classification: 'simplified',
+    notes: 'Procedural lofted airfoil shapes reflect real spanwise twist and taper trends, not proprietary manufacturer CAD blade coordinates.',
+  },
+  {
+    id: 'val-6',
+    system: 'Combustor Flame',
+    item: 'Annular ceramic liner + 18 swirl nozzles + animated volumetric glow',
+    classification: 'illustrative',
+    notes: 'Real combustion involves complex turbulent chemical kinetics; internal glow visually represents heat addition region only.',
+  },
+  {
+    id: 'val-7',
+    system: 'Turbine Cooling',
+    item: 'HPT thermal tinting & cooling-passage concept notes',
+    classification: 'simplified',
+    notes: 'Internal serpentine cooling micro-channels and film-cooling laser holes are explained conceptually rather than meshed at micron scale.',
+  },
+  {
+    id: 'val-8',
+    system: 'Airflow Visualization',
+    item: 'Color-coded streamlines, particles & thrust reverser redirection',
+    classification: 'illustrative',
+    notes: 'Path-guided educational animation demonstrating flow direction, compression, bypass split, and reversal — NOT computational fluid dynamics (CFD).',
+  },
+  {
+    id: 'val-9',
+    system: 'Station Data & Telemetry',
+    item: 'Live Tt, Pt, OPR, N1/N2, EGT, Thrust & Brayton P-V / T-S charts',
+    classification: 'illustrative',
+    notes: 'Smooth pedagogical parametric curves scaled to throttle and BPR; NOT certified FADEC engine deck data or flight-manual performance figures.',
+  },
+  {
+    id: 'val-10',
+    system: 'Diagnostics Module',
+    item: '6 simulated fault scenarios & component highlights',
+    classification: 'illustrative',
+    notes: 'Educational engineering reasoning examples only — NOT real aircraft maintenance manuals or troubleshooting directives.',
+  },
+  {
+    id: 'val-11',
+    system: 'Thrust Reverser',
+    item: 'Translating cowl sleeve exposing cascade turning vanes',
+    classification: 'simplified',
+    notes: 'Demonstrates outer sleeve translation and forward bypass diversion clearly; internal blocker-door linkages are simplified.',
+  },
+  {
+    id: 'val-12',
+    system: 'Bearings, Seals & AGB',
+    item: 'Bearing rings, radial drive tower & external accessory gearbox',
+    classification: 'simplified',
+    notes: 'Accurate system locations and HP-spool drive relationship; individual rolling elements, oil jets, and labyrinth knife edges are simplified.',
+  },
+];
