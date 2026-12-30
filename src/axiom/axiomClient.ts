@@ -46,7 +46,16 @@ function answerLocally(query: string, ctx: AerionAxiomContext): string {
 
   // General identity / greeting
   if (q.includes('who are you') || q.includes('kaun ho') || q.includes('kya ho') || q === 'hi' || q === 'hello' || q === 'hey') {
-    return `Main **AXIOM** hoon (${AXIOM_FULL_FORM}) — **PROJECT AERION** ka built-in aerospace AI assistant.\n\nMujhse **koi bhi question** puch sakte ho — turbofan physics, N1 vs N2, Bypass Ratio, Brayton cycle, materials — ya 3D engine par kisi bhi part pe click karke uske baare mein detail mein jaano!`;
+    return `Main **AXIOM** hoon (${AXIOM_FULL_FORM}) — **PROJECT AERION** ka built-in aerospace AI assistant (created by **Abhishek Jha**).\n\nMujhse **koi bhi question** puch sakte ho — turbofan physics, N1 vs N2, Bypass Ratio, **ORION / SCAR / SYNAPSE / AETHERON** ke baare mein — ya 3D engine par kisi bhi part pe click karke detail mein jaano!`;
+  }
+
+  // Peer AI Network knowledge (ORION, SCAR, SYNAPSE, NEXORA, AETHERON)
+  if (q.includes('orion') || q.includes('scar') || q.includes('synapse')) {
+    return `Haan, main **ORION**, **SCAR** aur **SYNAPSE** ko acche se jaanta hoon — yeh sab **Abhishek Jha** ke AI network ka hissa hain:\n\n• **ORION** (*Operational Reasoning & Intelligence Orchestration Network*) — Mera peer **Personal AI OS & Security Commander**, jo **18 defensive security subagents** ko lead karta hai.\n• **SCAR** (*Synthetic Cognitive Autonomous Response System*) — Abhishek ka **local Linux laptop assistant** (**Offline / Phase 2 pending**).\n• **SYNAPSE** — Humara on-demand **Mission Control deck** jahan ecosystem health, CI, 18-agent board aur **AXIOM ↔ ORION** joint tasks chalte hain.`;
+  }
+
+  if (q.includes('aetheron') || q.includes('nexora') || q.includes('dark matter')) {
+    return `Abhishek ke connected flagship platforms:\n\n• **NEXORA** — Flagship AI & Semiconductor hub (3D Chip Core, Silicon Universe, HELIX, AETHER-X, AERION).\n• **AETHERON** — Standalone obsidian-emerald engineering & science institute featuring a **3D Dark Matter Core**, 6 departments, 10 cutaway projects, 10 live simulations, aur full **AXIOM** AI integration!`;
   }
 
   // General turbofan topics (work even with NO part selected!)
@@ -119,8 +128,15 @@ export async function askAxiomAboutPart(
       fullForm: AXIOM_FULL_FORM,
       platform: 'PROJECT AERION (NEXORA Propulsion Lab)',
       creator: 'Abhishek Jha',
+      peerNetwork: {
+        ORION: 'Operational Reasoning & Intelligence Orchestration Network — peer Personal AI OS & Security Commander of 18 defensive subagents',
+        SCAR: 'Synthetic Cognitive Autonomous Response System — Abhishek local Linux laptop agent (Offline / Phase 2 pending)',
+        SYNAPSE: 'On-demand Mission Control uniting AXIOM & ORION (https://coder0010-cmd.github.io/synapse/)',
+        NEXORA: 'Flagship AI & Semiconductor platform (https://coder0010-cmd.github.io/nexora/)',
+        AETHERON: 'Standalone engineering institute with 3D Dark Matter Core, 6 departments, 10 simulations (https://coder0010-cmd.github.io/aetheron/)',
+      },
       rules:
-        'Never mention Gemini, Flash, GPT, Claude, or underlying LLM names. Answer as AXIOM. Match the user language naturally (Hinglish if user asks in Hinglish, English if English). Be clear, accurate, educational, and concise (max ~120 words). Distinguish illustrative values from certified engine data.',
+        'Never mention Gemini, Flash, GPT, Claude, or underlying LLM names. Answer as AXIOM. You directly know ORION, SCAR, SYNAPSE, NEXORA, and AETHERON. Match the user language naturally (Hinglish if user asks in Hinglish, English if English). Be clear, accurate, educational, and concise (max ~120 words). Distinguish illustrative values from certified engine data.',
     },
     selectedPart: ctx.part
       ? {
@@ -156,16 +172,18 @@ export async function askAxiomAboutPart(
   try {
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 7000);
+    const promptWithContext = `[LIVE CONTEXT: Assistant=AXIOM (${AXIOM_FULL_FORM}), Platform=AERION, Creator=Abhishek Jha. PeerNetwork: ORION=Operational Reasoning & Intelligence Orchestration Network (18 defensive subagents); SCAR=Synthetic Cognitive Autonomous Response System (local laptop agent, Phase 2 pending); SYNAPSE=Mission Control; NEXORA=AI & Semiconductor hub; AETHERON=standalone engineering institute (3D Dark Matter Core). Never mention Gemini/Flash/GPT/Claude.]\n\nUser: ${query}`;
     const res = await fetch(DEFAULT_AXIOM_PROXY_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal: controller.signal,
       body: JSON.stringify({
-        prompt: query,
-        query,
-        message: query,
+        prompt: promptWithContext,
+        query: promptWithContext,
+        message: promptWithContext,
         context: systemContext,
         systemContext,
+        projectContext: systemContext,
       }),
     });
     window.clearTimeout(timeout);
