@@ -131,7 +131,6 @@ export async function askAxiomAboutPart(
       peerNetwork: {
         ORION: 'Operational Reasoning & Intelligence Orchestration Network — peer Personal AI OS & Security Commander of 18 defensive subagents',
         SCAR: 'Synthetic Cognitive Autonomous Response System — Abhishek local Linux laptop agent (Offline / Phase 2 pending)',
-        SYNAPSE: 'On-demand Mission Control uniting AXIOM & ORION (https://coder0010-cmd.github.io/synapse/)',
         NEXORA: 'Flagship AI & Semiconductor platform (https://coder0010-cmd.github.io/nexora/)',
         AETHERON: 'Standalone engineering institute with 3D Dark Matter Core, 6 departments, 10 simulations (https://coder0010-cmd.github.io/aetheron/)',
       },
