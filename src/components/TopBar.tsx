@@ -7,6 +7,7 @@ import {
   Minimize2,
   PanelLeft,
   PanelRight,
+  Sparkles,
   Sun,
   Moon,
   Grid,
@@ -37,6 +38,7 @@ export function TopBar() {
   const bypassRatio = useAerionStore((s) => s.bypassRatio);
   const thrustReverser = useAerionStore((s) => s.thrustReverser);
   const audioOn = useAerionStore((s) => s.audioOn);
+  const axiomOpen = useAerionStore((s) => s.axiomOpen);
   const leftOpen = useAerionStore((s) => s.leftOpen);
   const rightOpen = useAerionStore((s) => s.rightOpen);
   const zenMode = useAerionStore((s) => s.zenMode);
@@ -44,6 +46,7 @@ export function TopBar() {
   const setWorkspaceTab = useAerionStore((s) => s.setWorkspaceTab);
   const setLightingPreset = useAerionStore((s) => s.setLightingPreset);
   const toggleAudio = useAerionStore((s) => s.toggleAudio);
+  const toggleAxiom = useAerionStore((s) => s.toggleAxiom);
   const setLeftOpen = useAerionStore((s) => s.setLeftOpen);
   const setRightOpen = useAerionStore((s) => s.setRightOpen);
   const toggleZenMode = useAerionStore((s) => s.toggleZenMode);
@@ -110,7 +113,7 @@ export function TopBar() {
         })}
       </nav>
 
-      {/* Right: Lighting Presets, Audio, Panels & Zen */}
+      {/* Right: Lighting Presets, AXIOM, Audio, Panels & Zen */}
       <div className="flex items-center gap-1.5">
         {workspaceTab === 'lab' && (
           <div className="hidden items-center gap-0.5 rounded-md border border-[#8193A5]/20 bg-[#101923] p-0.5 lg:flex">
@@ -136,6 +139,20 @@ export function TopBar() {
             })}
           </div>
         )}
+
+        <button
+          type="button"
+          onClick={toggleAxiom}
+          title="Ask AXIOM AI anything"
+          className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 font-mono-tech text-[10px] font-semibold tracking-wider transition ${
+            axiomOpen
+              ? 'border-[#00D5FF] bg-[#00D5FF] text-[#080D13]'
+              : 'border-[#00D5FF]/55 bg-[#00D5FF]/15 text-[#00D5FF] hover:bg-[#00D5FF]/25'
+          }`}
+        >
+          <Sparkles className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">AXIOM</span>
+        </button>
 
         <button
           type="button"

@@ -44,8 +44,38 @@ function answerLocally(query: string, ctx: AerionAxiomContext): string {
   const part = ctx.part;
   const tel = computeTelemetry(ctx.throttle, ctx.bpr, ctx.thrustReverser);
 
+  // General identity / greeting
+  if (q.includes('who are you') || q.includes('kaun ho') || q.includes('kya ho') || q === 'hi' || q === 'hello' || q === 'hey') {
+    return `Main **AXIOM** hoon (${AXIOM_FULL_FORM}) — **PROJECT AERION** ka built-in aerospace AI assistant.\n\nMujhse **koi bhi question** puch sakte ho — turbofan physics, N1 vs N2, Bypass Ratio, Brayton cycle, materials — ya 3D engine par kisi bhi part pe click karke uske baare mein detail mein jaano!`;
+  }
+
+  // General turbofan topics (work even with NO part selected!)
+  if (q.includes('bypass') || q.includes('bpr') || q.includes('cold air')) {
+    return `**Bypass Ratio (BPR = ${ctx.bpr}:1):**\nEngine mein jitni hawa **bahar ke cold bypass duct** se jaati hai vs **hot core** mein:\n• Abhi **${tel.bypassThrustPct}% thrust** cold bypass fan se aa raha hai aur **${tel.coreThrustPct}%** hot core se.\n• Zyada BPR = better fuel efficiency + kam noise (modern airliners mein ~9:1 se 12:1).`;
+  }
+
+  if (q.includes('n1') || q.includes('n2') || q.includes('spool') || q.includes('two shaft') || q.includes('do shaft')) {
+    return `**Two-Spool Shaft System (Live: N1 ${tel.n1.toFixed(0)}%, N2 ${tel.n2.toFixed(0)}%):**\n• **N1 (LP Shaft, cyan):** Inner solid shaft jo front **Fan + LPC** ko rear **LPT** se jodta hai (bada diameter, lower RPM).\n• **N2 (HP Shaft, gold):** Outer hollow shaft jo **HPC** ko **HPT** se jodta hai (high RPM, alag speed pe ghoomta hai).\n• Dono independent ghoom kar maximum efficiency dete hain!`;
+  }
+
+  if (q.includes('brayton') || q.includes('cycle') || q.includes('thermo')) {
+    return `**Brayton Cycle (Live OPR ${tel.opr.toFixed(1)}:1, TIT ${Math.round(tel.titK)} K):**\n1. **2→3 Compression:** LPC + HPC hawa ko squeeze karke pressure aur temp (~910 K) badhate hain.\n2. **3→4 Heat Addition:** Combustor mein nearly constant pressure par fuel burn hota hai.\n3. **4→5 Expansion:** Hot gas HPT (N2) aur LPT (N1) ko ghumati hai, phir nozzles se thrust milta hai.`;
+  }
+
+  if (q.includes('reverser') || q.includes('reverse') || q.includes('landing')) {
+    return `**Thrust Reverser (${ctx.thrustReverser ? 'DEPLOYED' : 'STOWED'}):**\nLanding par outer translating cowl sleeve peeche slide hoti hai, bypass duct block hota hai, aur **cascade vanes** thandi bypass hawa ko aage redirect karke plane ko slow karti hain!`;
+  }
+
+  if (q.includes('chevron') || q.includes('noise') || q.includes('zigzag')) {
+    return `**Chevron Exhaust Nozzles:**\nNozzle ke peeche jo serrated triangular teeth hain, wo chhote vortices bana kar high-speed exhaust ko bahar ki hawa ke saath smoothly mix karte hain — jisse takeoff aur airport ke aas-paas jet roar kaafi kam hota hai.`;
+  }
+
+  if ((q.includes('turbofan') || q.includes('engine') || q.includes('jet')) && (q.includes('kaise') || q.includes('how') || q.includes('work') || q.includes('kaam'))) {
+    return `**High-Bypass Turbofan kaise kaam karta hai (Suck-Squeeze-Bang-Blow):**\n1. **Intake & Fan:** Bada fan hawa kheench kar ~${ctx.bpr} parts cold bypass duct mein aur ~1 part hot core mein bhejta hai.\n2. **Compress:** LPC & HPC hawa ko ~${tel.opr.toFixed(0)}× dabate hain.\n3. **Combust:** Fuel swirl nozzles continuous jalakar ~${Math.round(tel.titK)} K gas banate hain.\n4. **Expand:** Hot gas turbines ghumati hai (HPT→HPC, LPT→Fan), aur dono jets mila kar thrust dete hain!`;
+  }
+
   if (!part) {
-    return `Main **AXIOM** hoon (${AXIOM_FULL_FORM}). 3D turbofan engine par **kisi bhi part pe click karo** (Fan, LPC, HPC, Combustor, HPT, LPT, LP/HP Shafts, AGB, Nozzle) — main turant bata dunga wo kya hai, kaise kaam karta hai, uska material, physics aur live operating state (${Math.round(ctx.throttle * 100)}% throttle, N1 ${tel.n1.toFixed(0)}%, N2 ${tel.n2.toFixed(0)}%).`;
+    return `**Live Engine (${Math.round(ctx.throttle * 100)}% throttle · BPR ${ctx.bpr}:1):** N1 **${tel.n1.toFixed(0)}%**, N2 **${tel.n2.toFixed(0)}%**, OPR **${tel.opr.toFixed(1)}:1**, TIT **${Math.round(tel.titK)} K**, Net Thrust **${Math.round(tel.netThrustKn)} kN** *(illustrative)*.\n\nMujhse kuch bhi pucho — *Bypass ratio*, *N1 vs N2*, *Brayton cycle*, *Thrust reverser*, *Chevron nozzles*, ya 3D model par kisi bhi part ko tap karo!`;
   }
 
   if (q.includes('material') || q.includes('alloy') || q.includes('temp') || q.includes('heat') || q.includes('coating')) {

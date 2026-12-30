@@ -34,6 +34,7 @@ export interface AerionState {
   tourActive: boolean;
   tourStep: number;
   audioOn: boolean;
+  axiomOpen: boolean;
   compareId: string | null;
   activeFaultId: string | null;
   leftOpen: boolean;
@@ -70,6 +71,8 @@ export interface AerionState {
   stopTour: () => void;
   setTourStep: (step: number) => void;
   toggleAudio: () => void;
+  setAxiomOpen: (open: boolean) => void;
+  toggleAxiom: () => void;
   setCompareId: (id: string | null) => void;
   activateFault: (faultId: string | null, camera?: [number, number, number], target?: [number, number, number], componentId?: string) => void;
   setLeftOpen: (open: boolean) => void;
@@ -108,6 +111,7 @@ export const useAerionStore = create<AerionState>((set) => ({
   tourActive: false,
   tourStep: 0,
   audioOn: false,
+  axiomOpen: false,
   compareId: null,
   activeFaultId: null,
   leftOpen: isDesktopDefault,
@@ -246,6 +250,8 @@ export const useAerionStore = create<AerionState>((set) => ({
   stopTour: () => set({ tourActive: false, customCamera: null }),
   setTourStep: (tourStep) => set({ tourStep }),
   toggleAudio: () => set((s) => ({ audioOn: !s.audioOn })),
+  setAxiomOpen: (axiomOpen) => set({ axiomOpen }),
+  toggleAxiom: () => set((s) => ({ axiomOpen: !s.axiomOpen })),
   setCompareId: (compareId) => set({ compareId }),
 
   activateFault: (activeFaultId, camera, target, componentId) =>

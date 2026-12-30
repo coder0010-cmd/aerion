@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { turbineSynth } from './audio/turbineSynth';
+import { AxiomFloatingDrawer } from './components/AxiomFloatingDrawer';
 import { BottomDock } from './components/BottomDock';
 import { DiagnosticsView } from './components/DiagnosticsView';
 import { EngineScienceView } from './components/EngineScienceView';
@@ -135,6 +136,7 @@ export function App() {
       </div>
 
       {!zenMode && <BottomDock />}
+      <AxiomFloatingDrawer />
     </div>
   );
 }

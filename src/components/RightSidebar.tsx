@@ -12,9 +12,9 @@ import {
 import { COMPONENT_MAP, ENGINE_COMPONENTS } from '../data/components';
 import { GUIDED_TOUR_STOPS } from '../data/stations';
 import { computeTelemetry } from '../scene/engineConfig';
+import { Sparkles } from 'lucide-react';
 import { MiniPartPreview } from '../scene/MiniPartPreview';
 import { useAerionStore } from '../store/useAerionStore';
-import { AxiomPartPanel } from './AxiomPartPanel';
 
 const FIDELITY_BADGE = {
   established: { label: 'Established Fact', cls: 'border-[#00D5FF]/40 bg-[#00D5FF]/10 text-[#00D5FF]' },
@@ -84,10 +84,15 @@ export function RightSidebar() {
           </div>
         )}
 
-        {/* Built-in AXIOM AI Part Explainer (auto-briefs on every 3D part click!) */}
-        <div className="mb-3">
-          <AxiomPartPanel spec={spec ?? null} />
-        </div>
+        {/* 1-Tap Launch for Global AXIOM AI Drawer */}
+        <button
+          type="button"
+          onClick={() => useAerionStore.getState().setAxiomOpen(true)}
+          className="mb-3 flex w-full items-center justify-center gap-2 rounded-lg border border-[#00D5FF]/55 bg-[#00D5FF]/15 px-3 py-2 font-mono-tech text-[10.5px] font-semibold tracking-wider text-[#00D5FF] transition hover:bg-[#00D5FF]/25"
+        >
+          <Sparkles className="h-3.5 w-3.5" />
+          <span>{spec ? `ASK AXIOM ABOUT ${spec.code}` : 'OPEN AXIOM AI CHAT'}</span>
+        </button>
 
         {!spec ? (
           <div className="space-y-4 py-4">
